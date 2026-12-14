@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17152d">
+<title>Idol English Japan | 今日のアイドルで英語学習</title>
+<style>
+:root{--bg:#f5f3fb;--ink:#211d35;--muted:#716b83;--purple:#7256c9;--pink:#ef78a8;--card:#fff;--line:#e9e4f2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#f7f3ff,#fff7fa 55%,#f3f6ff);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+header{background:#17152d;color:white;padding:28px 20px 42px}
+.wrap{max-width:920px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:850;letter-spacing:.08em;font-size:14px}.tag{font-size:11px;border:1px solid #77708d;border-radius:99px;padding:6px 10px;color:#e6ddff}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:30px 0 8px}.sub{color:#c9c2dc;margin:0;font-size:14px}
+main{max-width:920px;margin:-20px auto 60px;padding:0 18px}
+.hero{background:linear-gradient(130deg,#7256c9,#a66bd1 58%,#e57da9);color:#fff;border-radius:24px;padding:25px;box-shadow:0 14px 35px #6c4cb52b}
+.hero-top{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:#f0eaff}
+.hero h2{font-size:clamp(25px,5vw,38px);margin:22px 0 4px}.hero p{margin:0;color:#f4eefe}
+.pill{display:inline-block;background:#ffffff25;border:1px solid #ffffff45;border-radius:99px;padding:6px 10px;font-size:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+button,select{font:inherit}button{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer}
+.primary{background:#fff;color:#6849bb}.secondary{background:#ffffff20;color:#fff;border:1px solid #ffffff65}
+button:focus-visible,select:focus-visible{outline:3px solid #f5bfdf;outline-offset:3px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:17px;box-shadow:0 7px 24px #34205c0a}
+.section-head{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.num{width:30px;height:30px;border-radius:10px;background:#eee8ff;color:#6849bb;display:grid;place-items:center;font-weight:850}
+h3{margin:0;font-size:18px}.eyebrow{font-size:11px;color:var(--purple);font-weight:850;letter-spacing:.12em}
+.english{font-size:18px;line-height:1.9}.japanese{font-size:16px;line-height:1.9}
+.grammar{display:grid;gap:12px}.gram{padding:13px 14px;background:#faf8ff;border:1px solid #eee8fa;border-radius:13px}
+.gram strong{display:block;color:#6549b4;margin-bottom:4px}.gram p{margin:0;color:#514b61;line-height:1.65;font-size:14px}
+footer{max-width:920px;margin:0 auto 40px;padding:0 18px;color:var(--muted);font-size:12px;line-height:1.7}
+.history{display:flex;flex-wrap:wrap;gap:8px}.history span{background:#f1edfa;border-radius:99px;padding:7px 11px;font-size:12px}
+.note{color:var(--muted);font-size:12px;line-height:1.7}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}.controls label{font-size:13px;color:#eee}.controls select{background:#fff;color:#342b4a;border:0;border-radius:9px;padding:9px}
+
+.agency-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;margin:16px 0}
+.agency-option{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fcfbff;font-size:14px}
+.agency-option input{accent-color:var(--purple);width:17px;height:17px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:13px;border-top:1px solid var(--line)}
+.setting-row label{font-weight:700;font-size:14px}.setting-row select{border:1px solid var(--line);padding:10px 12px;border-radius:10px;background:white;color:var(--ink)}
+.setting-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.setting-btn,.idiom-refresh{background:var(--purple);color:#fff}.setting-btn.ghost{background:#f0ecf8;color:#51436f}
+.idiom-list{display:grid;gap:12px}.idiom{border:1px solid #eee8fa;background:#fcfbff;border-radius:14px;padding:14px}.idiom-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.idiom strong{color:#6044ad;font-size:16px}.level{font-size:10px;padding:4px 8px;border-radius:99px;background:#eee8ff;color:#6044ad;font-weight:800}.idiom p{margin:7px 0 0;font-size:14px;line-height:1.7;color:#514b61}.idiom .example{color:#28233a}.idiom-refresh{margin-top:14px}
+.gear-btn{background:#ffffff20;color:#fff;border:1px solid #ffffff70;font-size:20px;padding:9px 13px}.settings-panel[hidden]{display:none}.favorite-btn{background:#fff2f7;color:#a83c70;border:1px solid #f4c8da}.favorite-btn.active{background:#c43f78;color:white}.quiz-q{font-size:19px;font-weight:800;margin:12px 0}.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quiz-options button{background:#f4f0fb;color:#35284f;text-align:left;border:1px solid #e7def4}.quiz-options button.correct{background:#e5f7eb;border-color:#8bd0a0}.quiz-options button.wrong{background:#fff0f0;border-color:#e6a0a0}.quiz-result{font-weight:750;margin-top:12px}.contact-form{display:grid;gap:12px}.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit}.contact-form textarea{min-height:120px;resize:vertical}@media(max-width:560px){.quiz-options{grid-template-columns:1fr}}
+
+@media(max-width:560px){header{padding:22px 18px 38px}.hero{padding:20px}.panel{padding:18px}.english{font-size:16px}}
+
+/* Floating in-page translator */
+.translator-launch{position:fixed;right:18px;top:48%;z-index:1000;background:#7256c9;color:#fff;box-shadow:0 8px 24px #33205b40;border-radius:16px;padding:13px 15px;writing-mode:vertical-rl;letter-spacing:.08em}
+.translator-panel{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:1001;width:min(370px,calc(100vw - 28px));max-height:82vh;overflow:auto;background:#fff;border:1px solid #e5def1;border-radius:20px;box-shadow:0 18px 55px #24163b38;padding:18px}
+.translator-panel[hidden]{display:none}.translator-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.translator-head strong{font-size:17px}.translator-close{background:#f1edf8;color:#51436f;padding:7px 11px}.translator-panel label{display:block;font-size:13px;font-weight:750;margin:10px 0 6px}.translator-panel select,.translator-panel textarea{width:100%;border:1px solid #e5deef;border-radius:10px;padding:10px;font:inherit;color:#28223a;background:#fff}.translator-panel textarea{min-height:105px;resize:vertical;line-height:1.6}.translator-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.translator-buttons button{flex:1;min-width:110px;background:#7256c9;color:#fff;padding:10px}.translator-buttons .light{background:#f0ecf8;color:#51436f}.translator-result{background:#faf8ff;border:1px solid #eee8fa;border-radius:12px;padding:12px;min-height:64px;white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere}.translator-status{font-size:12px;color:#716b83;min-height:20px;margin:8px 0 0;line-height:1.5}
+@media(max-width:560px){.translator-launch{right:10px;top:auto;bottom:18px;writing-mode:horizontal-tb;border-radius:99px;padding:12px 16px}.translator-panel{right:10px;top:auto;bottom:72px;transform:none;width:calc(100vw - 20px);max-height:75vh}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="brand">✦ IDOL ENGLISH JAPAN</div><div style="display:flex;align-items:center;gap:10px"><div class="tag">DAILY ENGLISH</div><button class="gear-btn" id="gearBtn" aria-label="設定を開く" title="好みの事務所・グループを設定">⚙</button></div></div>
+  <h1>今日のアイドルで、<br>英語を学ぼう。</h1>
+  <p class="sub">日本の女性アイドルを毎日ひとりピックアップ。英文・和訳・重要文法をセットで学習。</p>
+</div></header>
+<main>
+  <section class="hero" aria-live="polite">
+    <div class="hero-top"><span id="dateLabel">TODAY'S FEATURE</span><span class="pill">🇯🇵 JAPAN WOMEN IDOLS</span></div>
+    <div class="eyebrow" style="color:#f7eaff;margin-top:22px">TODAY'S IDOL</div>
+    <h2 id="idolName">Loading...</h2>
+    <p id="idolGroup"></p>
+    <div class="actions">
+      <button class="primary" id="randomBtn">別のアイドルを選ぶ ↻</button>
+      <button class="secondary" id="todayBtn">今日のアイドルに戻す</button><button class="favorite-btn" id="favoriteBtn">☆ お気に入り登録</button>
+    </div>
+  </section>
+
+  <section class="panel settings-panel" id="settingsPanel" hidden>
+    <div class="section-head"><div class="num">⚙</div><div><div class="eyebrow">PERSONAL SETTINGS</div><h3>好みの事務所・グループを設定</h3></div></div>
+    <p class="note">収録データに掲載されたメンバーが抽選対象です。最新の在籍状況は公式プロフィールで確認してください。チェックした事務所・グループは登場しやすくなりますが、ほかの対象メンバーも登場します。設定はこのブラウザに保存されます。</p>
+    <div id="agencyOptions" class="agency-grid"></div>
+    <div class="setting-row"><label for="agencyMode">選択した事務所の扱い</label><select id="agencyMode"><option value="boost" selected>選択した事務所・グループを優先する（その他も登場）</option></select></div>
+    <div class="setting-row"><label for="agencyWeight">選択した事務所の登場頻度</label><select id="agencyWeight"><option value="1">標準（1倍）</option><option value="2" selected>多め（2倍）</option><option value="3">かなり多め（3倍）</option><option value="5">最優先（5倍）</option></select></div>
+    <div class="setting-actions"><button class="setting-btn" id="saveSettings">設定を保存</button><button class="setting-btn ghost" id="resetSettings">全事務所を対象に戻す</button></div>
+    <p class="note" id="settingsStatus" aria-live="polite">初期設定：すべての事務所・活動母体が対象です。</p>
+  </section>
+
+  <section class="panel" id="idolDatabasePanel">
+    <div class="section-head"><div class="num">↻</div><div><div class="eyebrow">IDOL DATABASE</div><h3>アイドルデータベース</h3></div></div>
+    <p class="note">掲載対象を大幅に拡張しました。下のボタンから公開されている日本のアイドルグループ一覧を読み込み、メンバー情報を更新できます。更新データはこのブラウザに保存されます。</p>
+    <div class="setting-actions"><button class="setting-btn" id="updateIdolDatabase">最新データを取得・更新</button><button class="setting-btn ghost" id="clearIdolUpdates">取得データを初期状態に戻す</button></div>
+    <p class="note" id="idolDatabaseStatus" aria-live="polite">初期データ：2026年更新の公開グループ一覧をもとに収録。必要に応じて最新データを取得してください。</p>
+    <p class="note">情報源：<a href="https://www.fav-tag.com/groups/japan" target="_blank" rel="noopener noreferrer">fav-tag「日本のアイドルグループ一覧」</a>。掲載元も在籍状況が変わる可能性を案内しているため、最終確認は各グループの公式プロフィールを参照してください。</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div class="num">A</div><div><div class="eyebrow">ENGLISH LEVEL</div><h3>学習レベル設定</h3></div></div>
+    <p class="note">選んだ英検級に合わせて英文・和訳・文法解説の難易度を切り替えます。</p>
+    <div class="setting-row"><label for="eikenLevel">英文の難易度</label><select id="eikenLevel"><option value="3">英検3級</option><option value="pre2" selected>英検準2級</option><option value="2">英検2級</option><option value="pre1">英検準1級</option><option value="1">英検1級</option></select></div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><div class="num">1</div><div><div class="eyebrow">ENGLISH TEXT</div><h3>英文</h3></div></div>
+    <div class="english" id="english"></div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><div class="num">2</div><div><div class="eyebrow">JAPANESE TRANSLATION</div><h3>和訳</h3></div></div>
+    <div class="japanese" id="japanese"></div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><div class="num">3</div><div><div class="eyebrow">IMPORTANT GRAMMAR</div><h3>重要文法事項</h3></div></div>
+    <div class="grammar" id="grammar"></div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><div class="num">4</div><div><div class="eyebrow">IDIOM COLLECTION</div><h3>今日の英熟語・発展表現</h3></div></div>
+    <p class="note">基本表現だけでなく、少しマイナーな熟語・ニュースや評論でも見かける表現を含めています。毎回いくつかをランダムに紹介します。</p>
+    <div id="idioms" class="idiom-list"></div>
+    <button class="idiom-refresh" id="refreshIdioms">熟語を入れ替える ↻</button>
+  </section>
+
+  <section class="panel" id="quizPanel">
+    <div class="section-head"><div class="num">5</div><div><div class="eyebrow">IDIOM QUIZ</div><h3>英熟語テスト</h3></div></div>
+    <p class="note">今日表示された6つの熟語から出題します。選択肢を選んで答え合わせをしましょう。</p>
+    <div id="quizArea"><p class="note">今日の熟語を読み込んでいます。</p></div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><div class="num">★</div><div><div class="eyebrow">YOUR HISTORY</div><h3>今日までに見たアイドル</h3></div></div>
+    <div class="history" id="history"><span>まだ履歴はありません</span></div>
+    <p class="note">履歴はこのブラウザ内に保存されます。</p>
+  </section>
+  <section class="panel" id="contact">
+    <div class="section-head"><div class="num">✉</div><div><div class="eyebrow">CONTACT</div><h3>お問い合わせ</h3></div></div>
+    <p class="note">サイトへのご意見・誤りの報告・追加してほしいアイドルなどをお知らせください。現在は送信先メールアドレスが未設定のため、フォーム内容をコピーして送信する方式です。</p>
+    <form class="contact-form" id="contactForm">
+      <label>お問い合わせの種類<select id="contactType"><option>サイトへの意見・要望</option><option>掲載内容の修正依頼</option><option>追加してほしいアイドル</option><option>その他</option></select></label>
+      <label>お名前（任意）<input id="contactName" maxlength="60" placeholder="お名前"></label>
+      <label>お問い合わせ内容<textarea id="contactMessage" required maxlength="2000" placeholder="お問い合わせ内容を入力してください"></textarea></label>
+      <button class="setting-btn" type="submit">内容をコピーする</button>
+    </form>
+    <p class="note" id="contactStatus" aria-live="polite"></p>
+  </section>
+</main>
+
+<button type="button" class="translator-launch" id="translatorLaunch" aria-controls="translatorPanel" aria-expanded="false">文 A 翻訳</button>
+<aside class="translator-panel" id="translatorPanel" aria-label="翻訳" hidden>
+  <div class="translator-head"><strong>🌐 ページ内翻訳</strong><button type="button" class="translator-close" id="translatorClose" aria-label="閉じる">閉じる ✕</button></div>
+  <p class="note">調べたい英単語・英文を入力するか、本文で選択して「選択範囲を取り込む」を押してください。</p>
+  <label for="translatorDirection">翻訳方向</label>
+  <select id="translatorDirection"><option value="en|ja">英語 → 日本語</option><option value="ja|en">日本語 → 英語</option></select>
+  <label for="translatorInput">翻訳したい文章</label>
+  <textarea id="translatorInput" placeholder="例：make a point of ～ing"></textarea>
+  <div class="translator-buttons"><button type="button" id="useSelection" class="light">選択範囲を取り込む</button><button type="button" id="translateNow">翻訳する</button></div>
+  <label for="translatorOutput">翻訳結果</label>
+  <div class="translator-result" id="translatorOutput" aria-live="polite">ここに翻訳結果が表示されます。</div>
+  <div class="translator-buttons"><button type="button" id="copyTranslation" class="light">結果をコピー</button><button type="button" id="clearTranslation" class="light">クリア</button></div>
+  <p class="translator-status" id="translatorStatus">翻訳にはインターネット接続が必要です。入力文は翻訳サービスへ送信されます。</p>
+</aside>
+
+<footer>
+  <p>※このサイトは英語学習用のファンメイド教材です。掲載する人物・グループの所属や活動状況は変更される場合があります。プロフィール文は学習用に作成した英文で、本人の発言ではありません。</p>
+  <p>※画像は権利に配慮し、このサンプル版では使用していません。事務所・活動母体の区分は学習用の初期登録です。所属や契約は変更される場合があるため、最新情報は各公式プロフィールで確認してください。</p>
+</footer>
+<script>
+const allIdols = [
+ {name:"百田夏菜子",agency:"スターダストプロモーション",group:"ももいろクローバーZ",en:"Kanako Momota is a Japanese idol and a member of Momoiro Clover Z. The group has continued to perform on stages of many different sizes, from large concerts to special events. In a live performance, each member has a role, and the members work together to make the whole show memorable. Momota has also taken part in activities outside the group, including television programs and stage productions. These experiences show that an entertainer may develop skills in several fields over time. For fans, seeing a performer in different situations can be an opportunity to discover new aspects of that person’s work.",ja:"百田夏菜子さんは、日本のアイドルで、ももいろクローバーZのメンバーです。同グループは、大規模なコンサートから特別なイベントまで、さまざまな規模のステージで活動を続けています。ライブパフォーマンスではメンバー一人ひとりに役割があり、全員で協力して印象に残る公演を作り上げます。百田さんは、テレビ番組や舞台作品など、グループ以外の活動にも参加してきました。こうした経験は、エンターテイナーが時間をかけて複数の分野で技能を伸ばせることを示しています。ファンにとって、さまざまな場面で出演者を見ることは、その人の活動の新しい一面を知る機会にもなります。",g:[["continue to do", "「～し続ける」。continue の後ろに to 不定詞を置く形です。"], ["from A to B", "「AからBまで」。範囲や幅を表します。"], ["work together to do", "「協力して～する」。目的を表す to 不定詞が続いています。"], ["take part in ～", "「～に参加する」。後ろには名詞や動名詞が続きます。"], ["over time", "「時間がたつにつれて」。変化や成長の過程を表します。"]]},
+ {name:"鈴木愛理",agency:"アップフロント系",group:"元℃-ute／ソロアーティスト",en:"Airi Suzuki is a Japanese singer and performer. She first became widely known as a member of the idol group C-ute. Today, she continues to work in music and entertainment.",ja:"鈴木愛理さんは、日本の歌手・パフォーマーです。アイドルグループ℃-uteのメンバーとして広く知られるようになりました。現在も音楽やエンターテインメントの分野で活動を続けています。",g:[["become known as ～","「～として知られるようになる」。"],["as a member of ～","「～のメンバーとして」。as は役割を表します。"],["continue to do","「～し続ける」という意味です。"]]},
+ {name:"白石麻衣",agency:"乃木坂46関連",group:"元乃木坂46",en:"Mai Shiraishi is a Japanese entertainer and former member of Nogizaka46. During her time in the group, she appeared in music videos and on television. She has also built a career in acting and other fields.",ja:"白石麻衣さんは、日本のタレントで、乃木坂46の元メンバーです。グループ在籍中は、ミュージックビデオやテレビに出演しました。また、俳優業など、さまざまな分野でキャリアを築いてきました。",g:[["former ～","「元～」という意味の形容詞です。"],["during one's time in ～","「～に在籍している間に」。during の後ろには名詞が続きます。"],["build a career","「キャリアを築く」という表現です。"]]},
+ {name:"橋本環奈",agency:"ディスカバリー・ネクスト",group:"元Rev. from DVL／俳優",en:"Kanna Hashimoto is a Japanese actress who first attracted wide attention as a member of the local idol group Rev. from DVL. She later became active in films and television dramas.",ja:"橋本環奈さんは、日本の俳優です。かつてご当地アイドルグループRev. from DVLのメンバーとして広く注目を集めました。その後、映画やテレビドラマで活躍するようになりました。",g:[["attract attention","「注目を集める」という意味です。"],["as a member of ～","「～のメンバーとして」。"],["become active in ～","「～で活躍するようになる」。"]]},
+ {name:"矢吹奈子",agency:"TWIN PLANET",group:"元HKT48／元IZ*ONE",en:"Nako Yabuki is a Japanese entertainer and former idol. She was a member of HKT48 and also participated in the Korean-Japanese group IZ*ONE. Her career has included singing, acting, and television work.",ja:"矢吹奈子さんは、日本のタレントで、元アイドルです。HKT48のメンバーであり、日韓合同グループIZ*ONEにも参加しました。歌、演技、テレビ出演など、幅広い活動を経験しています。",g:[["be a member of ～","「～のメンバーである」。"],["participate in ～","「～に参加する」。後ろには名詞が続きます。"],["include ～","「～を含む」という意味です。"]]},
+ {name:"柏木由紀",agency:"ワタナベエンターテインメント",group:"元AKB48",en:"Yuki Kashiwagi is a Japanese singer and television personality. She spent many years as a member of AKB48 and became one of the group's well-known figures. Her long career shows her dedication to entertainment.",ja:"柏木由紀さんは、日本の歌手・タレントです。AKB48のメンバーとして長年活動し、グループを代表する知名度の高い人物の一人となりました。長いキャリアから、エンターテインメントへの熱意がうかがえます。",g:[["spend time ～ing","「～して時間を過ごす」。spent は spend の過去形です。"],["one of the + 最上級/複数名詞","「最も～なものの一つ」「～の一人」。"],["show + 名詞","「～を示す」という意味です。"]]},
+ {name:"齋藤飛鳥",agency:"乃木坂46関連",group:"元乃木坂46",en:"Asuka Saito is a Japanese model and actress, and a former member of Nogizaka46. She took part in many of the group's activities and later expanded her work into modeling and acting.",ja:"齋藤飛鳥さんは、日本のモデル・俳優で、乃木坂46の元メンバーです。グループのさまざまな活動に参加し、その後、モデルや俳優の仕事にも活動の幅を広げました。",g:[["take part in ～","「～に参加する」。participate in と似た表現です。"],["expand A into B","「AをBへと広げる」。"],["former member","「元メンバー」。former は「以前の」という意味です。"]]},
+ {name:"百田夏菜子",agency:"スターダストプロモーション",group:"ももいろクローバーZ",en:"Kanako Momota is a Japanese idol and performer. She has appeared in concerts, television programs, and stage productions. Her activities show how performers can connect with audiences in different ways.",ja:"百田夏菜子さんは、日本のアイドル・パフォーマーです。コンサートやテレビ番組、舞台作品に出演してきました。彼女の活動は、パフォーマーがさまざまな方法で観客とつながれることを示しています。",g:[["have + 過去分詞","現在完了形。過去から現在までの経験や継続を表します。"],["how + 主語 + 動詞","「どのように～するか」という意味の名詞節です。"],["in different ways","「さまざまな方法で」。"]]},
+ {name:"本田仁美",agency:"Mama&Son",group:"元AKB48／元IZ*ONE",en:"Hitomi Honda is a Japanese performer who has worked in both Japan and South Korea. She was a member of AKB48 and IZ*ONE. Her experience in different groups gave her opportunities to perform for audiences in more than one country.",ja:"本田仁美さんは、日本と韓国の両方で活動してきたパフォーマーです。AKB48とIZ*ONEのメンバーでした。異なるグループでの経験によって、複数の国の観客に向けてパフォーマンスをする機会を得ました。",g:[["both A and B","「AとBの両方」。"],["give 人 an opportunity to do","「人に～する機会を与える」。"],["more than one ～","「1つを超える～」「複数の～」。"]]},
+ {name:"高橋愛",agency:"アップフロント系",group:"元モーニング娘。",en:"Ai Takahashi is a Japanese entertainer and a former leader of Morning Musume. She was active as a singer and performer before expanding her career into fashion and television. She continues to work in entertainment.",ja:"高橋愛さんは、日本のタレントで、モーニング娘。の元リーダーです。歌手・パフォーマーとして活動した後、ファッションやテレビへと仕事の幅を広げました。現在もエンターテインメントの分野で活動しています。",g:[["before ～ing","「～する前に」。before の後ろに動名詞が置かれています。"],["expand A into B","「AをBへと広げる」。"],["continue to do","「～し続ける」。"]]},
+ {name:"佐々木彩夏",agency:"スターダストプロモーション",group:"ももいろクローバーZ",en:"Ayaka Sasaki is a Japanese idol and a member of Momoiro Clover Z. The group’s activities include concerts, music releases, television appearances, and special projects. Preparing for a live show requires more than learning the songs; performers also need to consider timing, movement, and communication with the audience. Members often cooperate behind the scenes so that the performance can run smoothly. Sasaki has also been involved in projects that allow her to express her interests in different ways. Her career offers an example of how an entertainer can take on several kinds of work while remaining part of a group.",ja:"佐々木彩夏さんは、日本のアイドルで、ももいろクローバーZのメンバーです。同グループの活動には、コンサート、楽曲のリリース、テレビ出演、特別企画などがあります。ライブの準備には、歌を覚えることだけでなく、タイミングや動き、観客とのコミュニケーションについて考えることも必要です。公演が円滑に進むように、メンバーは舞台裏でも協力することがあります。佐々木さんは、自分の関心をさまざまな形で表現できる企画にも携わってきました。その活動は、グループの一員でありながら、出演者が複数の種類の仕事に取り組めることを示す一例です。",g:[["include ～", "「～を含む」。主語が三人称単数の activities なので include に s は付きません。"], ["more than ～", "「～以上に」「～だけでなく」。ここでは必要な準備の幅を示します。"], ["so that S can do", "「Sが～できるように」。目的を表す接続表現です。"], ["be involved in ～", "「～に関わっている」。後ろには名詞・動名詞が続きます。"], ["while ～ing", "「～しながら」。二つのことが同時に成り立つことを表します。"]]},
+ {name:"野口衣織",agency:"代々木アニメーション学院／=LOVE関連",group:"=LOVE",en:"Iori Noguchi is a member of =LOVE, a Japanese idol group known for its music and stage performances. A group performance is created through the efforts of many people, including the performers, dancers, musicians, and staff members. Each member contributes in a different way, and their individual roles come together as one stage. In addition to appearing at concerts, members may take part in recordings, interviews, and other media activities. Practicing regularly helps performers become more confident and coordinate with one another. By sharing their work with audiences, they build a connection that can grow through repeated performances.",ja:"野口衣織さんは、音楽やステージパフォーマンスで知られる日本の女性アイドルグループ、=LOVEのメンバーです。グループでの公演は、出演者やダンサー、音楽関係者、スタッフなど、多くの人々の努力によって作られます。メンバーはそれぞれ異なる形で貢献し、個々の役割が一つのステージとしてまとまります。コンサートへの出演に加えて、メンバーはレコーディングやインタビュー、その他のメディア活動に参加することもあります。定期的に練習することは、出演者が自信を深め、互いに息を合わせる助けになります。自分たちの活動を観客と共有することで、繰り返し公演を行う中で育っていくつながりを築きます。",g:[["be known for ～", "「～で知られている」。理由や特徴を表します。"], ["including ～", "「～を含めて」。具体例を追加するときに使います。"], ["in addition to ～", "「～に加えて」。後ろには名詞・動名詞が続きます。"], ["help 人 do", "「人が～するのを助ける」。help の後ろは原形不定詞です。"], ["one another", "「お互いに」。複数の人の相互関係を表します。"]]}
+ ,
+ {name:"月足天音",agency:"KAWAII LAB.（アソビシステム）",group:"FRUITS ZIPPER",en:"Amane Tsukiashi is a member of FRUITS ZIPPER, a Japanese idol group that is part of the KAWAII LAB. project. The project introduces different groups and creative ideas through music, fashion, and live entertainment. FRUITS ZIPPER has developed its own identity while performing at events and sharing its work online. A group’s identity is shaped not only by its songs but also by its costumes, visual presentation, and the way its members communicate with fans. Preparing for each performance involves practice, teamwork, and careful planning. Through these activities, the members present their interpretation of contemporary Japanese pop culture to a wide audience.",ja:"月足天音さんは、KAWAII LAB.プロジェクトの一員である日本の女性アイドルグループ、FRUITS ZIPPERのメンバーです。このプロジェクトは、音楽やファッション、ライブエンターテインメントを通して、さまざまなグループや創造的なアイデアを紹介しています。FRUITS ZIPPERは、イベントでのパフォーマンスやオンラインでの発信を通して、独自の個性を築いてきました。グループの個性は、楽曲だけでなく、衣装やビジュアル表現、メンバーがファンと交流する方法によっても形作られます。一つひとつの公演を準備するには、練習やチームワーク、慎重な計画が必要です。こうした活動を通して、メンバーは現代の日本のポップカルチャーに対する自分たちの解釈を幅広い観客に届けています。",g:[["be part of ～", "「～の一部である／～に属している」。"], ["not only A but also B", "「AだけでなくBも」。二つの要素を並べる表現です。"], ["while ～ing", "「～しながら」。同時に行われる動作を表します。"], ["involve ～", "「～を伴う／含む」。後ろに名詞や動名詞を置きます。"], ["through ～", "「～を通して」。手段や方法を示します。"]]},
+ {name:"桐原美月",agency:"KAWAII LAB.（アソビシステム）",group:"CANDY TUNE",en:"Mizuki Kirihara is a member of CANDY TUNE, a group created as part of the KAWAII LAB. project. The group brings together members with different backgrounds and ways of expressing themselves. This variety can be seen in its music, styling, and performances. To prepare for a concert, performers need to learn their parts and practice how to move together on stage. They also work with staff members who support the event behind the scenes. A successful performance is therefore the result of cooperation rather than the effort of one person alone. CANDY TUNE’s activities show how a group can create a shared identity while allowing each member to contribute something unique.",ja:"桐原美月さんは、KAWAII LAB.プロジェクトの一環として結成されたグループ、CANDY TUNEのメンバーです。同グループには、異なる経歴や自己表現の方法を持つメンバーが集まっています。そうした多様性は、音楽やスタイリング、パフォーマンスに表れています。コンサートに向けて準備するために、出演者は自分のパートを覚え、ステージ上でどのように動きを合わせるかを練習する必要があります。また、舞台裏でイベントを支えるスタッフとも協力します。したがって、成功する公演は一人だけの努力ではなく、協力の結果です。CANDY TUNEの活動は、それぞれのメンバーが独自のものを提供しながら、グループとして共通の個性を作り上げられることを示しています。",g:[["bring together ～", "「～を集める／結集させる」。"], ["how to do", "「どのように～するか」。疑問詞＋to 不定詞の形です。"], ["work with ～", "「～と協力する／一緒に働く」。"], ["rather than ～", "「～ではなく」。比較・対比を表します。"], ["while ～ing", "「～しながら」。同時に成り立つことを表します。"]]},
+ {name:"奥田彩友",agency:"KAWAII LAB.（アソビシステム）",group:"SWEET STEADY",en:"Ayu Okuda is a member of SWEET STEADY, a group in the KAWAII LAB. project. The group’s name suggests the idea of moving forward steadily while continuing to grow. Like other performing groups, its activities involve preparation that audiences do not always see. Members practice songs and choreography, check details with the staff, and make adjustments before appearing on stage. These repeated efforts help a performance become more coordinated. Growth does not happen all at once; it is built through small improvements over time. The group’s activities provide an opportunity to think about the importance of patience, teamwork, and steady progress.",ja:"奥田彩友さんは、KAWAII LAB.プロジェクトに所属するグループ、SWEET STEADYのメンバーです。グループ名は、成長を続けながら着実に前進するという考え方を連想させます。他のパフォーマンスグループと同じように、同グループの活動には、観客からは見えないこともある準備が含まれています。メンバーは楽曲や振り付けを練習し、スタッフと細部を確認し、ステージに立つ前に調整を行います。こうした繰り返しの努力は、公演の息をより合わせやすくします。成長は一度に起こるものではなく、時間をかけた小さな改善によって築かれます。同グループの活動は、忍耐力やチームワーク、着実な進歩の大切さについて考える機会を与えてくれます。",g:[["suggest ～", "「～を示唆する／連想させる」。"], ["while ～ing", "「～しながら」。"], ["involve ～ing", "「～することを伴う／含む」。"], ["before ～ing", "「～する前に」。before の後ろに動名詞を置く形です。"], ["over time", "「時間をかけて／時間の経過とともに」。"]]},
+ {name:"古澤里紗",agency:"KAWAII LAB.（アソビシステム）",group:"CUTIE STREET",en:"Risa Furusawa is a member of CUTIE STREET, a group in the KAWAII LAB. project. The group presents its creative approach through music, fashion, and visual content. Each member brings different experiences and strengths to the group, which can make its performances varied and distinctive. Preparing for a stage appearance requires coordination among the members as well as support from the staff. The work does not end when a performance is over; members may also take part in recording, interviews, and online activities. By using several forms of media, a group can reach people who have different interests and live in different places. This is one way contemporary performers build relationships with a broad audience.",ja:"古澤里紗さんは、KAWAII LAB.プロジェクトに所属するグループ、CUTIE STREETのメンバーです。同グループは、音楽やファッション、ビジュアルコンテンツを通して独自の創造的な取り組みを発信しています。メンバーはそれぞれ異なる経験や強みをグループに持ち寄り、それによって多様で個性的なパフォーマンスが生まれます。ステージに出演するための準備には、メンバー同士の連携だけでなく、スタッフからの支援も必要です。公演が終わっても活動がすべて終わるわけではなく、メンバーはレコーディングやインタビュー、オンラインでの活動に参加することもあります。複数のメディアを活用することで、グループは異なる関心を持ち、異なる場所に住む人々に届けることができます。これは、現代の出演者が幅広い観客との関係を築く一つの方法です。",g:[["bring A to B", "「AをBにもたらす／持ち込む」。"], ["which", "前の内容を受けて説明を加える関係代名詞です。"], ["as well as ～", "「～だけでなく」。"], ["when ～ is over", "「～が終わったとき」。be over は「終わっている」という表現です。"], ["reach 人", "「人に届く／人に連絡する」。"]]},
+ {name:"新井心菜",agency:"KAWAII LAB.（アソビシステム）",group:"MORE STAR",en:"Cocona Arai is a member of MORE STAR, a group introduced as part of the KAWAII LAB. project. The members bring their own experiences and personalities to the group. Through shared practice and stage activities, they work to develop a style that audiences can recognize as their own.",ja:"新井心菜さんは、KAWAII LAB.プロジェクトの一員として紹介されたグループ、MORE STARのメンバーです。メンバーはそれぞれの経験や個性をグループに持ち寄ります。共同での練習やステージ活動を通して、観客に自分たちらしいと感じてもらえるスタイルを築こうとしています。",g:[["as part of ～","「～の一環として」。"],["one's own","「自分自身の・独自の」。"],["work to do","「～しようと取り組む」。"]]}
+ ];
+// 現在もアイドルグループで活動している掲載メンバーだけを抽選対象にする。
+// 過去の所属・卒業済みグループ・元メンバーとして紹介されている人物は対象外。
+const currentIdolNames = new Set([
+  '百田夏菜子','佐々木彩夏','野口衣織','月足天音','桐原美月','奥田彩友','古澤里紗'
+]);
+const baseIdols = allIdols.filter((idol,index,array) =>
+  currentIdolNames.has(idol.name) && array.findIndex(x=>x.name===idol.name)===index
+);
+// 2026年更新の公開一覧をもとにした初期カタログ。更新ボタンで公開一覧から再取得できる。
+const initialRoster = [
+ {group:'乃木坂46',members:'伊藤理々杏,岩本蓮加,吉田綾乃クリスティー,遠藤さくら,賀喜遥香,金川紗耶,黒見明香,柴田柚菜,田村真佑,筒井あやめ,林瑠奈,弓木奈於,五百城茉央,池田瑛紗,一ノ瀬美空,井上和,岡本姫奈,小川彩,奥田いろは,川﨑桜,菅原咲月,冨里奈央,中西アルノ,大越ひなの,小津玲奈,海邉朱莉,川端晃菜,鈴木佑捺,瀬戸口心月,長嶋凛桜,増田三莉音,愛宕心響,森平麗心,矢田萌華'},
+ {group:'櫻坂46',members:'遠藤光莉,大園玲,大沼晶保,幸阪茉里乃,増本綺良,松田里奈,守屋麗奈,田村保乃,藤吉夏鈴,森田ひかる,山﨑天,石森璃花,遠藤理子,小田倉麗奈,小島凪紗,谷口愛季,中嶋優月,向井純葉,的野美青,村井優,村山美羽,山下瞳月,浅井恋乃未,稲熊ひな,勝又春,佐藤愛桜,中川智尋,松本和子,目黒陽色,山川宇衣,山田桃実'},
+ {group:'日向坂46',members:'小坂菜緒,金村美玖,上村ひなの,髙橋未来虹,森本茉莉,山口陽世,石塚瑶季,小西夏菜実,清水理央,正源司陽子,竹内希来里,平尾帆夏,平岡海月,藤嶌果歩,宮地すみれ,山下葉留花,渡辺莉奈,大田美月,大野愛実,片山紗希,蔵盛妃那乃,坂井新奈,佐藤優羽,下田衣珠季,高井俐香,鶴崎仁香,松尾桜'},
+ {group:'=LOVE',members:'大谷映美里,大場花菜,音嶋莉沙,齋藤樹愛羅,佐々木舞香,髙松瞳,瀧脇笙古,野口衣織,諸橋沙夏,山本杏奈'},
+ {group:'FRUITS ZIPPER',members:'月足天音,鎮西寿々歌,櫻井優衣,仲川瑠夏,真中まな,松本かれん,早瀬ノエル'},
+ {group:'CUTIE STREET',members:'古澤里紗,佐野愛花,板倉可奈,増田彩乃,川本笑瑠,梅田みゆ,真鍋凪咲,桜庭遥花'},
+ {group:'CANDY TUNE',members:'福山梨乃,桐原美月,小川奈々子,南なつ,立花琴未,宮野静,村川緋杏'},
+ {group:'超ときめき♡宣伝部',members:'辻野かなみ,杏ジュリア,坂井仁香,小泉遥香,菅田愛貴,吉川ひより'},
+ {group:'ME:I',members:'笠原桃奈,村上璃杏,高見文寧,櫻井美羽,山本すず,佐々木心菜,飯田栞月,清水恵子,石井蘭,海老原鼓,加藤心'},
+ {group:'NiziU',members:'MAKO,RIO,MAYA,RIKU,AYAKA,MAYUKA,RIMA,MIIHI,NINA'},
+ {group:'≠ME',members:'尾木波菜,落合希来里,蟹沢萌子,河口夏音,川中子奈月心,櫻井もも,菅波美玲,鈴木瞳美,谷崎早耶,冨田菜々風,永田詩央里,本田珠由記'},
+ {group:"モーニング娘。'26",members:'生田衣梨奈,小田さくら,野中美希,牧野真莉愛,羽賀朱音,横山玲奈,北川莉央,岡村ほまれ,山﨑愛生,櫻井梨央,井上春華,弓桁朱琴'},
+ {group:'XG',members:'JURIN,CHISA,HINATA,HARVEY,JURIA,MAYA,COCONA'}
+];
+function makeCatalogIdol(name,group){
+ return {name,agency:'グループ情報',group,
+  en:`${name} is a member of ${group}, a Japanese idol group. Group activities involve music, live performances, and communication with audiences. Each member contributes individual strengths while working with the other members. Preparing for a performance requires practice, cooperation, and careful coordination. The group also shares its activities through different forms of media, allowing fans to follow its work.`,
+  ja:`${name}さんは、日本を拠点に活動するアイドルグループ${group}のメンバーとして掲載されています。グループでの活動には、音楽やライブパフォーマンス、観客との交流などがあります。メンバーはそれぞれの強みを生かしながら、ほかのメンバーと協力します。公演の準備には練習や協力、綿密な連携が必要です。グループはさまざまなメディアを通して活動を発信し、ファンがその様子を知る機会を作っています。`,
+  g:[['be a member of ～','「～のメンバーである」。'],['while ～ing','「～しながら」。同時に行うことを表します。'],['allow 人 to do','「人が～することを可能にする」。']]};
+}
+function makeIdolsFromRoster(roster){
+ const out=[];for(const row of roster){if(row.gender && row.gender!=='female')continue;for(const raw of String(row.members||'').split(/[、,]/)){const name=raw.trim();if(name)out.push(makeCatalogIdol(name,row.group));}}
+ return out;
+}
+function dedupeIdols(list){const seen=new Set();return list.filter(x=>{const key=x.name+'|'+x.group;if(seen.has(key))return false;seen.add(key);return true;});}
+let activeRoster=initialRoster;
+let idols=dedupeIdols([...baseIdols,...makeIdolsFromRoster(activeRoster)]);
+const KAWALAB_GROUPS=['FRUITS ZIPPER','CANDY TUNE','SWEET STEADY','CUTIE STREET','MORE STAR'];
+const isKawaLab=idol=>idol.agency==='KAWAII LAB.（アソビシステム）'||idol.agency==='KAWAII LAB.'||KAWALAB_GROUPS.includes(idol.group);
+let agencyNames=[];
+function rebuildAgencyNames(){agencyNames=[...new Set(idols.map(x=>'事務所：'+(isKawaLab(x)?'KAWAII LAB.':(x.agency||'その他・未分類'))).concat(idols.map(x=>'グループ：'+(isKawaLab(x)?'KAWAII LAB.':x.group))))].sort((a,b)=>a.localeCompare(b,'ja'));}
+rebuildAgencyNames();
+function matchesCategory(idol,cat){if(cat==='事務所：KAWAII LAB.'||cat==='グループ：KAWAII LAB.')return isKawaLab(idol);return cat.startsWith('事務所：')?('事務所：'+(idol.agency||'その他・未分類'))===cat:('グループ：'+idol.group)===cat;}
+const idiomBank=[
+ {p:"make a point of ～ing",m:"意識して／必ず～する",d:"自分の習慣として、意識的に行うことを表す。",e:"She makes a point of thanking the staff after every live show.",j:"彼女はライブの後、必ずスタッフに感謝を伝えるようにしている。",l:"発展"},
+ {p:"be bent on ～",m:"～に固執している／～を強く決意している",d:"強い意志や決意を表す。後ろには名詞または動名詞が続く。",e:"The team was bent on giving its fans an unforgettable performance.",j:"そのチームはファンに忘れられないパフォーマンスを届けようと強く決意していた。",l:"発展"},
+ {p:"leave no stone unturned",m:"あらゆる手段を尽くす",d:"直訳は「石を一つも裏返さずに残さない」。成功のために徹底的に努力する表現。",e:"The members left no stone unturned in preparing for the concert.",j:"メンバーはコンサートの準備にあらゆる手段を尽くした。",l:"かなり難"},
+ {p:"at the expense of ～",m:"～を犠牲にして／～の費用で",d:"何かを得る代わりに、別のものを失うことを表す。",e:"A busy schedule should not come at the expense of an artist's health.",j:"忙しいスケジュールが、アーティストの健康を犠牲にするものであってはならない。",l:"発展"},
+ {p:"in the wake of ～",m:"～を受けて／～の直後に",d:"出来事の後に続いて起こることを表す。ニュース記事でもよく使われる。",e:"In the wake of the announcement, interest in the group increased.",j:"発表を受けて、そのグループへの関心が高まった。",l:"かなり難"},
+ {p:"be credited with ～",m:"～の功績があるとされる",d:"人や物事が、ある成果を生み出したと評価されるときに使う。",e:"The producer is credited with shaping the group's musical identity.",j:"そのプロデューサーは、グループの音楽的な個性を形作った功績があるとされている。",l:"かなり難"},
+ {p:"come to terms with ～",m:"～を受け入れる／～と折り合いをつける",d:"難しい状況や事実を理解し、受け入れることを表す。",e:"The performer had to come to terms with a major change in her career.",j:"そのパフォーマーは、キャリアにおける大きな変化を受け入れなければならなかった。",l:"発展"},
+ {p:"have a bearing on ～",m:"～に関係する／影響を及ぼす",d:"ある事柄が別の事柄に関連し、判断などに影響することを表す硬めの表現。",e:"An artist's past experience may have a bearing on her future choices.",j:"アーティストの過去の経験は、将来の選択に影響することがある。",l:"かなり難"},
+ {p:"in keeping with ～",m:"～に沿って／～と調和して",d:"方針・伝統・雰囲気などに合っていることを表す。",e:"The costumes were designed in keeping with the concept of the new song.",j:"衣装は新曲のコンセプトに沿ってデザインされた。",l:"かなり難"},
+ {p:"fall short of ～",m:"～に達しない／～に及ばない",d:"期待・基準・目標などに届かないことを表す。",e:"The first rehearsal fell short of the team's expectations.",j:"最初のリハーサルはチームの期待に届かなかった。",l:"発展"},
+ {p:"take it upon oneself to do",m:"自ら進んで～する／～する責任を引き受ける",d:"他人に頼まれなくても、自分から行動や責任を引き受ける表現。",e:"One member took it upon herself to welcome the new performers.",j:"あるメンバーが自ら進んで新しい出演者を歓迎した。",l:"かなり難"},
+ {p:"for all ～",m:"～にもかかわらず",d:"「～があるのに」という譲歩を表す。for all her experience なら「彼女の経験にもかかわらず」。",e:"For all her experience, she still gets nervous before a big performance.",j:"経験豊富であるにもかかわらず、彼女は大きな公演の前には今でも緊張する。",l:"かなり難"},
+ {p:"make do with ～",m:"～で間に合わせる",d:"十分ではないものを工夫して使い、何とか済ませる表現。",e:"The group had to make do with a small rehearsal room.",j:"そのグループは小さなリハーサル室で何とか間に合わせなければならなかった。",l:"発展"},
+ {p:"take stock of ～",m:"～を把握する／～を振り返って評価する",d:"現状や持っているものを整理して、冷静に評価する表現。",e:"After the tour, the members took stock of what they had learned.",j:"ツアーの後、メンバーは学んだことを振り返って整理した。",l:"かなり難"},
+ {p:"by virtue of ～",m:"～のおかげで／～の理由で",d:"資格・能力・特徴などを理由として何かが成り立つことを表す硬い表現。",e:"By virtue of years of practice, she performs with confidence.",j:"長年の練習のおかげで、彼女は自信を持ってパフォーマンスをする。",l:"かなり難"},
+ {p:"on the grounds that ～",m:"～という理由で",d:"判断や主張の根拠を示すフォーマルな表現。",e:"The event was postponed on the grounds that the venue was unavailable.",j:"会場が使用できないという理由で、そのイベントは延期された。",l:"かなり難"},
+ {p:"be no stranger to ～",m:"～に慣れている／～をよく経験している",d:"直訳は「～にとって見知らぬ人ではない」。経験が豊富であることを表す。",e:"After many years on stage, she is no stranger to live performances.",j:"長年ステージに立ってきた彼女は、ライブパフォーマンスに慣れている。",l:"発展"},
+ {p:"in light of ～",m:"～を考慮して／～に照らして",d:"新しい情報や事情を踏まえて判断するときに使う。",e:"In light of the new schedule, the team changed its rehearsal plan.",j:"新しいスケジュールを考慮して、チームはリハーサル計画を変更した。",l:"発展"},
+ {p:"be at odds with ～",m:"～と対立している／～と一致しない",d:"意見・事実・方針などが食い違っている状態を表す。",e:"The decision was at odds with the group's original plan.",j:"その決定はグループの当初の計画と一致していなかった。",l:"かなり難"},
+ {p:"in the long run",m:"長い目で見れば／結局は",d:"短期的ではなく、長期的な結果を考える表現。",e:"Consistent practice can make a difference in the long run.",j:"継続的な練習は、長い目で見れば大きな違いを生むことがある。",l:"発展"}
+];
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function getSettings(){try{return JSON.parse(localStorage.getItem('idolEnglishSettings')||'{}')}catch(e){return {}}}
+function selectedAgencies(){return [...document.querySelectorAll('.agency-check:checked')].map(x=>x.value)}
+function buildAgencyOptions(){const saved=getSettings();let chosen=Array.isArray(saved.categories)?saved.categories:(Array.isArray(saved.agencies)?saved.agencies.map(x=>'事務所：'+x):agencyNames);if(chosen.some(c=>c==='事務所：KAWAII LAB.（アソビシステム）'||KAWALAB_GROUPS.some(g=>c==='グループ：'+g))){chosen=chosen.filter(c=>c!=='事務所：KAWAII LAB.（アソビシステム）'&&!KAWALAB_GROUPS.some(g=>c==='グループ：'+g));chosen.push('事務所：KAWAII LAB.','グループ：KAWAII LAB.');}const host=$('agencyOptions');host.innerHTML=agencyNames.map(a=>`<label class="agency-option"><input class="agency-check" type="checkbox" value="${escapeHTML(a)}" ${chosen.includes(a)?'checked':''}><span>${escapeHTML(a)}</span></label>`).join('');$('agencyWeight').value=String(saved.weight||2);$('agencyMode').value='boost';}
+function saveSettings(){const agencies=selectedAgencies();if(!agencies.length){$('settingsStatus').textContent='少なくとも1つの事務所・グループを選択してください。';return false;}const data={categories:agencies,agencies,weight:Number($('agencyWeight').value),mode:'boost'};localStorage.setItem('idolEnglishSettings',JSON.stringify(data));$('settingsStatus').textContent=`保存しました：${agencies.length}区分を対象・登場頻度 ${data.weight}倍`;return true;}
+function eligibleIdols(){
+ // 設定で選んでいない事務所・グループのアイドルも抽選対象から外さない。
+ // 選択した区分だけを重み付けし、それ以外も通常確率で登場させる。
+ return idols;
+}
+function weightedPick(excludeIndex=-1){let pool=eligibleIdols();if(!pool.length){pool=idols;}let saved=getSettings();let weight=Number(saved.weight||2);let weighted=[];pool.forEach(x=>{let idx=idols.indexOf(x);let cats=saved.categories||((saved.agencies||[]).map(a=>'事務所：'+a));let n=(cats.some(c=>matchesCategory(x,c)))?weight:1;const favs=JSON.parse(localStorage.getItem('idolEnglishFavorites')||'[]');if(favs.includes(x.name))n*=3;for(let i=0;i<n;i++)weighted.push(idx)});let options=weighted.filter(i=>i!==excludeIndex);if(!options.length)options=weighted;return options[Math.floor(Math.random()*options.length)];}
+function dayIndex(){const d=new Date();const key=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;const saved=getSettings();const all=idols.map((x,i)=>({x,i}));const cats=saved.categories||((saved.agencies||[]).map(a=>'事務所：'+a));// 毎日の抽選でも、設定欄で選んでいない区分のアイドルを含む全員を候補にする。
+const list=all;let hash=0;for(const ch of key)hash=(hash*31+ch.charCodeAt(0))>>>0;const weight=Number(saved.weight||2);const weighted=[];list.forEach(o=>{let n=(cats.some(c=>matchesCategory(o.x,c)))?weight:1;const favs=JSON.parse(localStorage.getItem('idolEnglishFavorites')||'[]');if(favs.includes(o.x.name))n*=3;for(let k=0;k<n;k++)weighted.push(o.i)});return weighted[hash%weighted.length];}
+let todayIdioms=[];let quizIndex=0;let quizScore=0;let quizAnswered=false;
+const levelTemplates={
+ '3':{suffix:'She enjoys working with her group. They practice songs and dances. They also meet fans at events. Each member has a different role, and they help one another.',ja:'彼女はグループで活動することを楽しんでいます。メンバーは歌やダンスを練習します。また、イベントでファンと会います。それぞれのメンバーには異なる役割があり、お互いに助け合っています。',g:[["enjoy ～ing","「～することを楽しむ」。enjoy の後ろは動名詞です。"],["help one another","「お互いに助け合う」。"]]},
+ 'pre2':{suffix:'In addition to performing, many Japanese idols take part in interviews, public events, and media projects. These activities give performers opportunities to communicate with fans and show different sides of their personalities. The balance between music, live performances, and other work can change from person to person and over time.',ja:'パフォーマンスに加えて、日本のアイドルはインタビューやイベント、メディア関連の企画に参加することもあります。こうした活動は、ファンと交流し、自分のさまざまな一面を伝える機会になります。音楽やライブ、その他の仕事の比重は、人や時期によって変わります。',g:[["in addition to ～","「～に加えて」。前置詞なので後ろには名詞・動名詞が続きます。"],["give 人 opportunities to do","「人に～する機会を与える」。"],["from person to person","「人によって」。"]]},
+ '2':{suffix:'Beyond stage performances, an idol’s career may involve interviews, promotional events, and collaborative projects. These experiences can help performers develop communication skills and understand how entertainment reaches different audiences. Although public attention can create pressure, teamwork and careful preparation often make demanding schedules manageable.',ja:'ステージでのパフォーマンスに加え、アイドルの仕事にはインタビュー、宣伝イベント、共同企画などが含まれる場合があります。こうした経験は、出演者がコミュニケーション能力を伸ばし、エンターテインメントがさまざまな観客にどのように届くのかを理解する助けになります。注目を集めることはプレッシャーにつながる場合がありますが、チームワークと入念な準備によって、多忙な予定にも対応しやすくなります。',g:[["beyond ～","「～を超えて・～に加えて」。"],["help A do","「Aが～するのを助ける」。"],["Although S + V","「SがVするけれども」。譲歩を表します。"]]},
+ 'pre1':{suffix:'An idol’s public role extends well beyond the act of performing. Through interviews, campaigns, and collaborations, performers may influence how audiences perceive music, fashion, and popular culture. Such opportunities can broaden their professional experience; nevertheless, they also require adaptability, sustained effort, and a clear sense of responsibility toward colleagues and fans.',ja:'アイドルが公の場で担う役割は、パフォーマンスを行うことだけにとどまりません。インタビューやキャンペーン、コラボレーションを通じて、出演者は音楽やファッション、大衆文化に対する観客の受け止め方に影響を与えることがあります。こうした機会は職業上の経験を広げる一方で、適応力、継続的な努力、そして同僚やファンに対する明確な責任感も求めます。',g:[["extend well beyond ～","「～をはるかに超えて広がる」。"],["influence how S + V","「SがどのようにVするかに影響する」。"],["nevertheless","「それにもかかわらず」。文全体をつなぐ副詞です。"]]},
+ '1':{suffix:'The significance of an idol’s work cannot be reduced to the spectacle of a live performance. Their activities may intersect with commercial promotion, cultural representation, and the formation of communities among audiences. While visibility can provide a platform for creative expression, it may also entail competing expectations, making discernment and professional integrity particularly important.',ja:'アイドルの仕事の意義は、ライブパフォーマンスの華やかさだけに還元することはできません。その活動は、商業的な宣伝、文化の表象、観客同士のコミュニティ形成と交差する場合があります。知名度は創造的な表現の場をもたらす一方、相反する期待を伴うこともあり、判断力と職業上の誠実さが特に重要になります。',g:[["cannot be reduced to ～","「～だけに還元できない」。"],["intersect with ～","「～と交差する・関わり合う」。"],["entail ～","「～を伴う・必要とする」。硬い語彙です。"]]}
+};
+function render(index,save=true){
+ const idol=idols[index];$('idolName').textContent=idol.name;$('idolGroup').textContent=`${idol.group} ・ ${idol.agency||'事務所情報未登録'}`;
+ const level=$('eikenLevel')?.value||'pre2';const t=levelTemplates[level];
+ const base=idol.en;const baseJa=idol.ja;
+ const intros={
+  '3':{en:`${idol.name} is a member of ${idol.group}. She is a Japanese idol. She sings and dances with the other members.`,ja:`${idol.name}さんは${idol.group}のメンバーです。日本のアイドルとして活動しています。ほかのメンバーと一緒に歌ったり踊ったりします。`},
+  'pre2':{en:base,ja:baseJa},
+  '2':{en:`As a member of ${idol.group}, ${idol.name} takes part in music and live performances. Her work involves preparation, cooperation, and communication with audiences.`,ja:`${idol.name}さんは${idol.group}のメンバーとして、音楽活動やライブパフォーマンスに参加しています。その仕事には準備や協力、観客とのコミュニケーションが含まれます。`},
+  'pre1':{en:`Through her activities with ${idol.group}, ${idol.name} contributes to a collective performance while developing her own professional skills. Her role requires coordination with fellow members and the ability to respond to changing circumstances.`,ja:`${idol.name}さんは${idol.group}での活動を通じて、グループ全体のパフォーマンスに貢献すると同時に、自身の専門的な技能を伸ばしています。その役割には、メンバーとの連携や状況の変化に対応する能力が求められます。`},
+  '1':{en:`As a performer associated with ${idol.group}, ${idol.name} participates in a collaborative form of entertainment in which individual expression and collective identity must be carefully balanced. Her professional activities illustrate how preparation, adaptability, and communication contribute to a sustained public career.`,ja:`${idol.name}さんは${idol.group}に所属するパフォーマーとして、個人の表現と集団としての一体感を慎重に両立させる協働型のエンターテインメントに参加しています。その活動は、準備や適応力、コミュニケーションが継続的な公的活動にどのように貢献するかを示しています。`}
+ };
+ $('english').textContent=intros[level].en+' '+t.suffix;
+ $('japanese').textContent=intros[level].ja+' '+t.ja;
+ $('grammar').innerHTML=[...idol.g,...t.g].map(x=>`<div class="gram"><strong>${escapeHTML(x[0])}</strong><p>${escapeHTML(x[1])}</p></div>`).join('');
+ $('dateLabel').textContent="TODAY'S FEATURE · "+new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());
+ const favs=JSON.parse(localStorage.getItem('idolEnglishFavorites')||'[]');const isFav=favs.includes(idol.name);$('favoriteBtn').textContent=isFav?'★ お気に入り登録済み':'☆ お気に入り登録';$('favoriteBtn').classList.toggle('active',isFav);
+ if(save){let h=JSON.parse(localStorage.getItem('idolEnglishHistory')||'[]');h=[idol.name,...h.filter(n=>n!==idol.name)].slice(0,12);localStorage.setItem('idolEnglishHistory',JSON.stringify(h));renderIdioms();}showHistory();
+}
+function renderIdioms(force=false){const dateKey=new Date().toLocaleDateString('ja-JP');let saved=null;try{saved=JSON.parse(localStorage.getItem('idolEnglishDailyIdioms')||'null')}catch(e){}if(!force&&saved&&saved.date===dateKey&&Array.isArray(saved.indices)){todayIdioms=saved.indices.map(i=>idiomBank[i]).filter(Boolean);}else{let pool=idiomBank.map((x,i)=>({x,i}));for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}const picked=pool.slice(0,6);todayIdioms=picked.map(o=>o.x);localStorage.setItem('idolEnglishDailyIdioms',JSON.stringify({date:dateKey,indices:picked.map(o=>o.i)}));}$('idioms').innerHTML=todayIdioms.map(x=>`<article class="idiom"><div class="idiom-top"><strong>${escapeHTML(x.p)}</strong><span class="level">${escapeHTML(x.l)}</span></div><p><b>意味：</b>${escapeHTML(x.m)}</p><p>${escapeHTML(x.d)}</p><p class="example"><b>例文：</b>${escapeHTML(x.e)}</p><p><b>和訳：</b>${escapeHTML(x.j)}</p></article>`).join('');quizIndex=0;quizScore=0;quizAnswered=false;renderQuiz();}
+function renderQuiz(){if(!todayIdioms.length)return;const q=todayIdioms[quizIndex%todayIdioms.length];const wrong=idiomBank.filter(x=>x.p!==q.p).sort(()=>Math.random()-.5).slice(0,3);const opts=[q,...wrong].sort(()=>Math.random()-.5);$('quizArea').innerHTML=`<div class="note">問題 ${quizIndex+1} / ${todayIdioms.length}　正解 ${quizScore}</div><div class="quiz-q">「${escapeHTML(q.m)}」に当たる英熟語は？</div><div class="quiz-options">${opts.map(o=>`<button type="button" data-answer="${escapeHTML(o.p)}">${escapeHTML(o.p)}</button>`).join('')}</div><div id="quizFeedback" class="quiz-result" aria-live="polite"></div><button class="setting-btn" id="quizNext" style="display:none;margin-top:12px">${quizIndex===todayIdioms.length-1?'もう一度挑戦':'次の問題へ'}</button>`;
+ $('quizArea').querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{if(quizAnswered)return;quizAnswered=true;const ok=b.dataset.answer===q.p;if(ok)quizScore++;$('quizFeedback').textContent=ok?'正解！':'不正解。正解は「'+q.p+'」です。';$('quizArea').querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;if(x.dataset.answer===q.p)x.classList.add('correct');else if(x===b)x.classList.add('wrong');});$('quizNext').style.display='inline-block';}));
+ $('quizNext').addEventListener('click',()=>{if(quizIndex===todayIdioms.length-1){quizIndex=0;quizScore=0;}else quizIndex++;quizAnswered=false;renderQuiz();});
+}
+function showHistory(){const h=JSON.parse(localStorage.getItem('idolEnglishHistory')||'[]').filter(n=>idols.some(x=>x.name===n));$('history').innerHTML=h.length?h.map(n=>`<span>${escapeHTML(n)}</span>`).join(''):'<span>まだ履歴はありません</span>';}
+function rosterFromReaderText(text){
+ const rows=[];const lines=String(text).split(/\r?\n/);
+ for(const line of lines){
+  if(!line.includes('|'))continue;
+  const cells=line.split('|').map(x=>x.trim());
+  if(cells.length<6)continue;
+  let group=cells[1].replace(/^\[([^\]]+)\]\([^)]*\)$/,'$1').replace(/【\d+†([^】]+)】/g,'$1').replace(/^\[|\]$/g,'').trim();
+  const category=cells[3];const membersCell=cells[5]||'';
+  if(!group||category!=='日本・女性アイドル')continue;
+  const members=membersCell.replace(/\[[^\]]*\]\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
+  if(members&&members.length<1500)rows.push({group,members,gender:'female'});
+ }
+ const unique=new Map();rows.forEach(r=>unique.set(r.group,r));return [...unique.values()];
+}
+async function updateIdolDatabase(){
+ const button=$('updateIdolDatabase');button.disabled=true;button.textContent='取得中…';$('idolDatabaseStatus').textContent='公開されている日本の女性アイドルグループ一覧を読み込んでいます。';
+ try{
+  const source='https://www.fav-tag.com/groups/japan';
+  const reader='https://r.jina.ai/http://www.fav-tag.com/groups/japan';
+  const response=await fetch(reader,{headers:{'Accept':'text/plain'}});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const text=await response.text();const latest=rosterFromReaderText(text);
+  if(latest.length<5)throw new Error('一覧の形式を読み取れませんでした');
+  activeRoster=latest;idols=dedupeIdols([...baseIdols,...makeIdolsFromRoster(activeRoster)]);
+  localStorage.setItem('idolEnglishAutoRoster',JSON.stringify({updatedAt:new Date().toISOString(),roster:activeRoster}));
+  rebuildAgencyNames();buildAgencyOptions();showHistory();current=dayIndex();render(current);
+  $('idolDatabaseStatus').textContent=`更新完了：${activeRoster.length}グループ・${makeIdolsFromRoster(activeRoster).length}人分の掲載情報を読み込みました。取得元：${source}（${new Date().toLocaleString('ja-JP')}）`;
+ }catch(error){
+  $('idolDatabaseStatus').textContent='自動取得に失敗しました。ネットワークや取得元の仕様変更が原因の可能性があります。初期収録データはそのまま利用できます。';
+ }finally{button.disabled=false;button.textContent='最新データを取得・更新';}
+}
+function restoreSavedRoster(){
+ try{const saved=JSON.parse(localStorage.getItem('idolEnglishAutoRoster')||'null');if(saved&&Array.isArray(saved.roster)&&saved.roster.length&&saved.roster.every(r=>r.gender==='female')){activeRoster=saved.roster;idols=dedupeIdols([...baseIdols,...makeIdolsFromRoster(activeRoster)]);rebuildAgencyNames();$('idolDatabaseStatus').textContent=`保存済みデータを読み込みました：${activeRoster.length}グループ（最終取得 ${new Date(saved.updatedAt).toLocaleString('ja-JP')}）。`;} }catch(e){}
+}
+restoreSavedRoster();
+buildAgencyOptions();
+let current=dayIndex();render(current);
+$('updateIdolDatabase').addEventListener('click',updateIdolDatabase);
+$('clearIdolUpdates').addEventListener('click',()=>{localStorage.removeItem('idolEnglishAutoRoster');activeRoster=initialRoster;idols=dedupeIdols([...baseIdols,...makeIdolsFromRoster(activeRoster)]);rebuildAgencyNames();buildAgencyOptions();showHistory();current=dayIndex();render(current);$('idolDatabaseStatus').textContent='取得データを初期状態に戻しました。';});
+// ページを開いたときにも最新の女性アイドル公開一覧を確認する。取得に失敗しても初期カタログで利用できる。
+updateIdolDatabase();
+$('randomBtn').addEventListener('click',()=>{current=weightedPick(current);render(current);});
+$('todayBtn').addEventListener('click',()=>{current=dayIndex();render(current);});
+$('saveSettings').addEventListener('click',()=>{if(saveSettings()){current=dayIndex();render(current);}});
+$('resetSettings').addEventListener('click',()=>{localStorage.removeItem('idolEnglishSettings');buildAgencyOptions();$('settingsStatus').textContent='全事務所・活動母体を対象に戻しました。';current=dayIndex();render(current);});
+$('refreshIdioms').addEventListener('click',()=>renderIdioms(true));
+$('gearBtn').addEventListener('click',()=>{const p=$('settingsPanel');p.hidden=!p.hidden;if(!p.hidden)p.scrollIntoView({behavior:'smooth',block:'start'});});
+$('favoriteBtn').addEventListener('click',()=>{const name=idols[current].name;let f=JSON.parse(localStorage.getItem('idolEnglishFavorites')||'[]');f=f.includes(name)?f.filter(x=>x!==name):[...f,name];localStorage.setItem('idolEnglishFavorites',JSON.stringify(f));render(current,false);});
+$('eikenLevel').addEventListener('change',()=>render(current,false));
+
+// In-page translation panel. Try two public translation endpoints in sequence.
+const translatorPanel=$('translatorPanel');
+function setTranslatorOpen(open){translatorPanel.hidden=!open;$('translatorLaunch').setAttribute('aria-expanded',String(open));if(open)$('translatorInput').focus();}
+$('translatorLaunch').addEventListener('click',()=>setTranslatorOpen(translatorPanel.hidden));
+$('translatorClose').addEventListener('click',()=>setTranslatorOpen(false));
+$('useSelection').addEventListener('click',()=>{const selected=String(window.getSelection?.()||'').trim();if(selected){$('translatorInput').value=selected;$('translatorStatus').textContent='選択した文章を取り込みました。';}else{$('translatorStatus').textContent='先に英文や単語をドラッグして選択してください。';}});
+async function translateWithMyMemory(query,lang){
+ const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(query)+'&langpair='+encodeURIComponent(lang);
+ const response=await fetch(url,{headers:{'Accept':'application/json'}});
+ if(!response.ok)throw new Error('MyMemory HTTP '+response.status);
+ const data=await response.json();
+ if(data?.responseStatus && Number(data.responseStatus)!==200)throw new Error(data.responseDetails||'MyMemory error');
+ const result=data?.responseData?.translatedText;
+ if(!result)throw new Error('MyMemory returned no result');
+ const decoded=document.createElement('textarea');decoded.innerHTML=result;return decoded.value;
+}
+async function translateWithGoogle(query,lang){
+ const [source,target]=lang.split('|');
+ const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl='+source+'&tl='+target+'&dt=t&q='+encodeURIComponent(query);
+ const response=await fetch(url);
+ if(!response.ok)throw new Error('Google endpoint HTTP '+response.status);
+ const data=await response.json();
+ const result=Array.isArray(data?.[0])?data[0].map(part=>part?.[0]||'').join(''):'';
+ if(!result)throw new Error('Google endpoint returned no result');
+ return result;
+}
+$('translateNow').addEventListener('click',async()=>{
+ const query=$('translatorInput').value.trim();if(!query){$('translatorStatus').textContent='翻訳する単語または文章を入力してください。';return;}
+ if(query.length>500){$('translatorStatus').textContent='一度に翻訳できるのは500文字までです。';return;}
+ const lang=$('translatorDirection').value;$('translateNow').disabled=true;$('translatorOutput').textContent='翻訳中…';$('translatorStatus').textContent='翻訳サービスに接続しています。';
+ try{
+  let result;let firstError;
+  try{result=await translateWithMyMemory(query,lang);}catch(error){firstError=error;}
+  if(!result){$('translatorStatus').textContent='別の翻訳サービスを試しています…';result=await translateWithGoogle(query,lang);}
+  $('translatorOutput').textContent=result;
+  $('translatorStatus').textContent=firstError?'翻訳が完了しました（予備サービスを使用）。':'翻訳が完了しました。';
+ }catch(error){$('translatorOutput').textContent='翻訳できませんでした。';$('translatorStatus').textContent='翻訳サービスに接続できません。ネット接続を確認し、ページを再読み込みしてください。学校・家庭のネットワークで翻訳サイトが制限されている場合もあります。';}
+ finally{$('translateNow').disabled=false;}
+});
+$('copyTranslation').addEventListener('click',async()=>{const value=$('translatorOutput').textContent;if(!value||value==='ここに翻訳結果が表示されます。')return;try{await navigator.clipboard.writeText(value);$('translatorStatus').textContent='翻訳結果をコピーしました。';}catch(e){$('translatorStatus').textContent='コピーできませんでした。';}});
+$('clearTranslation').addEventListener('click',()=>{$('translatorInput').value='';$('translatorOutput').textContent='ここに翻訳結果が表示されます。';$('translatorStatus').textContent='入力と翻訳結果をクリアしました。';});
+
+$('contactForm').addEventListener('submit',async e=>{e.preventDefault();const body=`種類：${$('contactType').value}\n名前：${$('contactName').value||'未記入'}\n\n${$('contactMessage').value}`;try{await navigator.clipboard.writeText(body);$('contactStatus').textContent='お問い合わせ内容をコピーしました。送信先が決まったら、メールなどに貼り付けて送信してください。';}catch(err){$('contactStatus').textContent=body;}});
+</script>
+</body>
+</html>
